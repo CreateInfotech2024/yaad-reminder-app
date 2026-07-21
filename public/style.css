@@ -16,6 +16,7 @@
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  [hidden] { display: none !important; }
 }
 
 * { box-sizing: border-box; }
