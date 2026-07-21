@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Yaad — Reminders</title>
+<meta name="theme-color" content="#0F1428" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="icon" href="/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◐</span>
+    <span class="brand-name">Yaad</span>
+  </div>
+  <div class="clock" id="liveClock">--:--:--</div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="heroCard">
+    <div class="hero-eyebrow">આગળનું રિમાઇન્ડર</div>
+    <div class="hero-title" id="heroTitle">બધું શાંત છે</div>
+    <div class="hero-sub" id="heroSub">કોઈ રિમાઇન્ડર ગોઠવેલું નથી</div>
+    <div class="hero-countdown" id="heroCountdown"></div>
+  </section>
+
+  <section class="notify-banner" id="notifyBanner" hidden>
+    <div class="notify-text">
+      <strong>Notification ચાલુ કરો</strong>
+      <span>જેથી Chrome બંધ હોય તોય reminder મળે</span>
+    </div>
+    <button class="btn btn-accent" id="enableNotifyBtn">ચાલુ કરો</button>
+  </section>
+
+  <section class="card form-card">
+    <h2 class="card-title">નવું રિમાઇન્ડર ઉમેરો</h2>
+    <form id="reminderForm" class="reminder-form">
+      <div class="field">
+        <label for="title">શું યાદ રાખવું છે?</label>
+        <input type="text" id="title" name="title" placeholder="દા.ત. દવા લેવી" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="note">નોંધ (વૈકલ્પિક)</label>
+        <input type="text" id="note" name="note" placeholder="વધારાની વિગત" maxlength="200" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="datetime">તારીખ અને સમય</label>
+          <input type="datetime-local" id="datetime" name="datetime" required />
+        </div>
+        <div class="field">
+          <label for="repeat">પુનરાવર્તન</label>
+          <select id="repeat" name="repeat">
+            <option value="none">એક જ વાર</option>
+            <option value="daily">દરરોજ</option>
+            <option value="weekly">દર અઠવાડિયે</option>
+            <option value="monthly">દર મહિને</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-accent btn-block" id="submitBtn">રિમાઇન્ડર સેવ કરો</button>
+    </form>
+  </section>
+
+  <section class="timeline-section">
+    <h2 class="card-title">તમારા રિમાઇન્ડર</h2>
+    <div id="timeline" class="timeline"></div>
+    <div id="emptyState" class="empty-state" hidden>
+      <div class="empty-mark">◐</div>
+      <p>હજુ કોઈ રિમાઇન્ડર નથી. ઉપર એક ઉમેરો.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
